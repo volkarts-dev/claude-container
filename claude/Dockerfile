@@ -184,9 +184,6 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     playwright --version
 
-# electron builder stuff
-RUN npx electron-builder install-app-deps
-
 # The entrypoint starts Xvfb as the container user, which can't create the X
 # socket directory itself the way the X server expects it (root-owned, sticky)
 RUN install -d -m 1777 /tmp/.X11-unix
