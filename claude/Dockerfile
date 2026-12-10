@@ -203,10 +203,19 @@ ENV HOME=/home/${USERNAME} \
     NODE_OPTIONS=--max-old-space-size=4096
 ENV PATH=${HOME}/.npm-global/bin:${HOME}/.dotnet/tools:${PATH}
 
-RUN mkdir -p "${NPM_CONFIG_PREFIX}" "${HOME}/.claude" \
-    && npm install -g @anthropic-ai/claude-code \
-    && npm cache clean --force \
-    && claude --version
+# Claude Code at the version of the official "latest" release channel, the one the
+# native installer gets. npm's own latest dist-tag trails that channel by days, so the
+# version is looked up first and then installed from npm exactly.
+RUN set -eux; \
+    mkdir -p "${NPM_CONFIG_PREFIX}" "${HOME}/.claude"; \
+    VERSION="$(curl -fsSL https://downloads.claude.ai/claude-code-releases/latest)"; \
+    case "$VERSION" in \
+        [0-9]*.[0-9]*.[0-9]*) ;; \
+        *) echo "unexpected Claude Code version: $VERSION" >&2; exit 1 ;; \
+    esac; \
+    npm install -g "@anthropic-ai/claude-code@${VERSION}"; \
+    npm cache clean --force; \
+    claude --version | grep -F "$VERSION"
 
 # disabled updates (they would be gone on container restart anyway)
 ENV DISABLE_AUTOUPDATER=1 \

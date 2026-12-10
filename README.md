@@ -42,7 +42,8 @@ official GitHub release tarball, checksum verified), `git`, `git-lfs`, `ripgrep`
 UCRT MinGW-w64 cross compiler for 64-bit Windows with Wine to run its output (amd64 only),
 Playwright with Chromium and the X11/Wayland/OpenGL/Vulkan and FreeType development
 headers needed to build windowing and graphics libraries such as GLFW), Python 3 and the
-usual shell utilities. The Claude Code CLI is installed globally with npm. It runs as an
+usual shell utilities. The Claude Code CLI is installed globally with npm, at the version
+of the official `latest` release channel (npm's own `latest` tag trails it). It runs as an
 unprivileged user (`dev` by default) created with the *host's* uid/gid, so files written
 into the mounted workspace keep the right ownership. `tini` is the entrypoint so signals
 and zombie processes behave; under it `entrypoint.sh` starts an Xvfb virtual X server on
