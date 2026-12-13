@@ -60,6 +60,7 @@ RUN set -eux; \
         ninja-build \
         ccache \
         gcc-mingw-w64-ucrt64 \
+        g++-mingw-w64-ucrt64 \
         glslc \
         libx11-dev \
         libxext-dev \
